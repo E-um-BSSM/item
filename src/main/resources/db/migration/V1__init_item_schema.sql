@@ -1,4 +1,4 @@
-CREATE TABLE items (
+CREATE TABLE IF NOT EXISTS items (
     id          BIGSERIAL PRIMARY KEY,
     name        VARCHAR(255) NOT NULL,
     description VARCHAR(500),
@@ -10,7 +10,7 @@ CREATE TABLE items (
     created_at  TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE user_items (
+CREATE TABLE IF NOT EXISTS user_items (
     id          BIGSERIAL PRIMARY KEY,
     user_id     VARCHAR(255) NOT NULL,
     item_id     BIGINT NOT NULL REFERENCES items(id),
@@ -19,9 +19,9 @@ CREATE TABLE user_items (
     UNIQUE(user_id, item_id)
 );
 
-CREATE INDEX idx_user_items_user_id ON user_items(user_id);
+CREATE INDEX IF NOT EXISTS idx_user_items_user_id ON user_items(user_id);
 
-CREATE TABLE loot_boxes (
+CREATE TABLE IF NOT EXISTS loot_boxes (
     id          BIGSERIAL PRIMARY KEY,
     name        VARCHAR(255) NOT NULL,
     description VARCHAR(500),
@@ -29,7 +29,7 @@ CREATE TABLE loot_boxes (
     is_available BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-CREATE TABLE loot_box_items (
+CREATE TABLE IF NOT EXISTS loot_box_items (
     loot_box_id BIGINT NOT NULL REFERENCES loot_boxes(id),
     item_id     BIGINT NOT NULL REFERENCES items(id),
     weight      INTEGER NOT NULL DEFAULT 1,
